@@ -1,0 +1,210 @@
+button,
+label {
+  font-weight: 600;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-soft: #f9fbff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-strong: #1d4ed8;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #ea580c;
+  --border: #dbe3ef;
+  --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  --radius: 14px;
+}
+body,
+html {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #f8faff 0, var(--bg) 45%, #eef3fb 100%);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+header {
+  background: linear-gradient(130deg, #1d4ed8 0, #3b82f6 70%, #60a5fa 100%);
+  color: #fff;
+  padding: 28px 16px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.25);
+}
+header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  letter-spacing: 0.3px;
+}
+main {
+  width: min(1100px, calc(100% - 32px));
+  margin: 26px auto 36px;
+  display: grid;
+  gap: 18px;
+}
+main > section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 1.2rem;
+}
+#alertMessage {
+  margin: 0 0 12px;
+  color: var(--danger);
+  text-align: center;
+}
+#completeBookList,
+#incompleteBookList,
+form {
+  display: grid;
+  gap: 12px;
+}
+form > div {
+  display: grid;
+  gap: 6px;
+}
+label {
+  color: #334155;
+}
+input[type='number'],
+input[type='text'] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c9d5e6;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.95rem;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+button:focus-visible,
+input[type='checkbox']:focus-visible,
+input[type='number']:focus,
+input[type='text']:focus {
+  outline: 0;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+#bookForm > div:has(#bookFormIsComplete) {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+#bookFormIsComplete {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 10px 14px;
+  transition:
+    transform 0.12s,
+    filter 0.2s,
+    box-shadow 0.2s;
+}
+button:hover {
+  filter: brightness(1.03);
+}
+button:active {
+  transform: translateY(1px);
+}
+#bookFormSubmit,
+#searchSubmit {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+#bookFormSubmit span {
+  font-weight: 700;
+}
+#searchBook {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 10px;
+}
+#searchBook label {
+  grid-column: 1/-1;
+}
+#searchBookTitle {
+  min-height: 42px;
+}
+[data-testid='bookItem'] {
+  border: 1px solid #d7e1ef;
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 14px;
+}
+[data-testid='bookItemTitle'] {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  word-break: break-word;
+}
+[data-testid='bookItemAuthor'],
+[data-testid='bookItemYear'] {
+  margin: 4px 0;
+  color: var(--muted);
+}
+[data-testid='bookItem'] > div {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+[data-testid='bookItemIsCompleteButton'] {
+  background: var(--success);
+  color: #fff;
+}
+[data-testid='bookItemDeleteButton'] {
+  background: var(--danger);
+  color: #fff;
+}
+[data-testid='bookItemEditButton'] {
+  background: var(--warning);
+  color: #fff;
+}
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  main > section:first-child,
+  main > section:nth-child(2) {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 640px) {
+  main {
+    width: min(1100px, calc(100% - 20px));
+    margin-top: 18px;
+  }
+  main > section {
+    padding: 14px;
+  }
+  #searchBook {
+    grid-template-columns: 1fr;
+  }
+  #bookFormSubmit,
+  #searchSubmit {
+    width: 100%;
+  }
+}
